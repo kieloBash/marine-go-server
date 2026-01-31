@@ -26,6 +26,12 @@ model User {
   roleId String
   role   Role   @relation("UserRoles", fields: [roleId], references: [id])
 
+  city      String
+  state     String?
+  country   String?
+  latitude  Float
+  longitude Float
+
   verifiedAt DateTime?
   createdAt  DateTime  @default(now())
   updatedAt  DateTime  @updatedAt

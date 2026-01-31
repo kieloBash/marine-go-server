@@ -1,6 +1,7 @@
 import { Body, Controller, Post } from '@nestjs/common';
 import { Public } from 'src/common/decorators/public.decorator';
 import { AuthService } from './auth.service';
+import { RegisterDto } from 'src/dto';
 
 @Public()
 @Controller('auth')
@@ -14,8 +15,8 @@ export class AuthController {
     }
 
     @Post('register')
-    async register(@Body() body: { email: string; password: string }) {
-        return await this.authService.register(body);
+    async register(@Body() body: RegisterDto) {
+        return this.authService.register(body);
     }
 
     @Post('google')

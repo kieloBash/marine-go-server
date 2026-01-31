@@ -1,12 +1,14 @@
 import { BadRequestException, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
+import { RegisterDto } from 'src/dto';
 import { Role } from 'src/generated/prisma/client';
 import { DatabaseService } from 'src/lib/db.service';
 import { MailService } from 'src/mail/mail.service';
+import { NominatimService } from 'src/nominatim/nominatim.service';
 import { OtpTokensService } from 'src/otp-tokens/otp-tokens.service';
+import { PasswordTokensService } from 'src/password-tokens/password-tokens.service';
 import { hashPassword, verifyPassword } from 'src/utils/hash';
 import { GoogleAuthService } from './google-auth.service';
-import { PasswordTokensService } from 'src/password-tokens/password-tokens.service';
 
 @Injectable()
 export class AuthService {
@@ -19,6 +21,7 @@ export class AuthService {
         private readonly otpTokensService: OtpTokensService,
         private readonly passwordTokensService: PasswordTokensService,
         private readonly mailService: MailService,
+        private readonly locationService: NominatimService,
     ) { }
 
     async validateUser(email: string, password: string) {
@@ -72,6 +75,9 @@ export class AuthService {
                     profile: picture,
                     googleId: sub,
                     provider: "GOOGLE",
+                    city: "",
+                    latitude: 0,
+                    longitude: 0,
                     role: {
                         connect: { id: role.id }
                     }
@@ -91,7 +97,11 @@ export class AuthService {
         };
     }
 
-    async register(userData: { email: string; password: string; name?: string, role?: Role }) {
+    async register(userData: RegisterDto) {
+        if (userData.confirmPassword !== userData.password) {
+            throw new BadRequestException('Password and confirm password does not match!');
+        }
+
         const existingUser = await this.db.user.findUnique({ where: { email: userData.email } });
         if (existingUser) {
             throw new BadRequestException('Email already in use');
@@ -102,6 +112,12 @@ export class AuthService {
             throw new BadRequestException('Default role not found');
         }
 
+        const foundLocations = await this.locationService.searchCity(userData.city)
+        this.logger.log("foundLocations ", foundLocations)
+        if (foundLocations.length === 0) {
+            throw new BadRequestException('No location found');
+        }
+
         try {
             const hashedPassword = await hashPassword(userData.password);
             const newUser = await this.db.user.create({
@@ -109,6 +125,11 @@ export class AuthService {
                     email: userData.email,
                     password: hashedPassword,
                     name: userData.name,
+                    city: foundLocations[0].city ?? "",
+                    latitude: foundLocations[0].latitude,
+                    longitude: foundLocations[0].longitude,
+                    country: foundLocations[0].country,
+                    state: foundLocations[0].state,
                     role: {
                         connect: { id: role.id }
                     }

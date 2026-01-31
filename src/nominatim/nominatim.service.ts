@@ -1,14 +1,23 @@
-import { HttpException, Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import axios from 'axios';
 
 @Injectable()
 export class NominatimService {
     private readonly baseUrl = process.env.NOMINATIM_BASE_URL!;
+    private logger = new Logger(NominatimService.name)
 
     /**
      * Search cities by name (forward geocoding)
      */
-    async searchCity(query: string, countryCodes: string[] = ['PH']) {
+    async searchCity(query: string, countryCodes: string[] = ['PH']): Promise<{
+        displayName: string
+        latitude: number
+        longitude: number
+        city: string | null
+        state: string | null
+        country: string | null
+
+    }[]> {
         try {
             const { data } = await axios.get(`${this.baseUrl}/search`, {
                 params: {
@@ -33,14 +42,15 @@ export class NominatimService {
                 country: item.address.country || null,
             }));
         } catch (err) {
-            throw new HttpException('Failed to fetch data from Nominatim or No city Found with that name', 500);
+            this.logger.error('Failed to fetch data from Nominatim or No city Found with that name', 500);
+            return [];
         }
     }
 
     /**
      * Reverse geocoding: lat/lng → city
      */
-    async reverse(lat: number, lon: number) {
+    async reverse(lat: number, lon: number): Promise<any | null> {
         try {
             const { data } = await axios.get(`${this.baseUrl}/reverse`, {
                 params: {
@@ -62,7 +72,8 @@ export class NominatimService {
                 longitude: lon,
             };
         } catch (err) {
-            throw new HttpException('Failed to reverse geocode', 500);
+            this.logger.error('Failed to reverse geocode', 500);
+            return null;
         }
     }
 }

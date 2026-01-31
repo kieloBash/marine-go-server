@@ -33,6 +33,10 @@ async function main() {
             name: 'Admin User',
             password: hashedPassword,
             verifiedAt: new Date(),
+            city: "Makati, Southern Manila District, Metro Manila, Philippines",
+            latitude: 14.5567949,
+            longitude: 121.0211226,
+            country: "Philippines",
             role: {
                 connect: { id: adminRole.id },
             },

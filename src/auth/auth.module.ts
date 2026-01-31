@@ -9,6 +9,7 @@ import { JwtStrategy } from 'src/strategy/jwt.strategy';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { GoogleAuthService } from './google-auth.service';
+import { NominatimModule } from 'src/nominatim/nominatim.module';
 
 @Module({
     imports: [
@@ -20,6 +21,7 @@ import { GoogleAuthService } from './google-auth.service';
         OtpTokensModule,
         PasswordTokensModule,
         MailModule,
+        NominatimModule,
     ],
     providers: [AuthService, DatabaseService, JwtStrategy, GoogleAuthService],
     controllers: [AuthController],
