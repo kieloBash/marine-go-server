@@ -51,78 +51,78 @@ async function main() {
 
     console.log(`Admin user created: ${admin.email} - ${password}`)
 
-    if (process.env.NODE_ENV !== 'production') {
-        // --- Temporary Seed Users ---
+    // if (process.env.NODE_ENV !== 'production') {
+    // --- Temporary Seed Users ---
 
-        const tempPassword = 'User1234!';
-        const tempHashedPassword = await hashPassword(tempPassword);
+    const tempPassword = 'User1234!';
+    const tempHashedPassword = await hashPassword(tempPassword);
 
-        // TEMP USER – ONBOARDED
-        const onboardedUser = await prisma.user.upsert({
-            where: { email: "user.onboarded@gmail.com" },
-            update: {},
-            create: {
-                email: "user.onboarded@gmail.com",
-                name: "Onboarded User",
-                password: tempHashedPassword,
-                verifiedAt: new Date(),
-                city: "Quezon City, Metro Manila, Philippines",
-                latitude: 14.676,
-                longitude: 121.0437,
-                country: "Philippines",
-                role: {
-                    connect: { id: userRole.id },
-                },
-                isOnboarded: true,
+    // TEMP USER – ONBOARDED
+    const onboardedUser = await prisma.user.upsert({
+        where: { email: "user.onboarded@gmail.com" },
+        update: {},
+        create: {
+            email: "user.onboarded@gmail.com",
+            name: "Onboarded User",
+            password: tempHashedPassword,
+            verifiedAt: new Date(),
+            city: "Quezon City, Metro Manila, Philippines",
+            latitude: 14.676,
+            longitude: 121.0437,
+            country: "Philippines",
+            role: {
+                connect: { id: userRole.id },
             },
-        });
+            isOnboarded: true,
+        },
+    });
 
-        // TEMP USER – OFFBOARDED
-        const offboardedUser = await prisma.user.upsert({
-            where: { email: "user.offboarded@gmail.com" },
-            update: {},
-            create: {
-                email: "user.offboarded@gmail.com",
-                name: "Offboarded User",
-                password: tempHashedPassword,
-                verifiedAt: new Date(),
-                city: "Quezon City, Metro Manila, Philippines",
-                latitude: 14.676,
-                longitude: 121.0437,
-                country: "Philippines",
-                role: {
-                    connect: { id: userRole.id },
-                },
+    // TEMP USER – OFFBOARDED
+    const offboardedUser = await prisma.user.upsert({
+        where: { email: "user.offboarded@gmail.com" },
+        update: {},
+        create: {
+            email: "user.offboarded@gmail.com",
+            name: "Offboarded User",
+            password: tempHashedPassword,
+            verifiedAt: new Date(),
+            city: "Quezon City, Metro Manila, Philippines",
+            latitude: 14.676,
+            longitude: 121.0437,
+            country: "Philippines",
+            role: {
+                connect: { id: userRole.id },
             },
-        });
+        },
+    });
 
-        console.log("Temp users created:");
-        console.log("Onboarded:", onboardedUser.email);
-        console.log("Offboarded:", offboardedUser.email);
+    console.log("Temp users created:");
+    console.log("Onboarded:", onboardedUser.email);
+    console.log("Offboarded:", offboardedUser.email);
 
 
-        // TEMP PARTNER
-        const tempPartner = await prisma.user.upsert({
-            where: { email: 'partner@gmail.com' },
-            update: {},
-            create: {
-                isOnboarded: true,
-                email: 'partner@gmail.com',
-                name: 'Temporary Partner',
-                password: tempHashedPassword,
-                verifiedAt: new Date(),
-                city: "Taguig, Metro Manila, Philippines",
-                latitude: 14.5176,
-                longitude: 121.0509,
-                country: "Philippines",
-                role: {
-                    connect: { id: partnerRole.id },
-                },
+    // TEMP PARTNER
+    const tempPartner = await prisma.user.upsert({
+        where: { email: 'partner@gmail.com' },
+        update: {},
+        create: {
+            isOnboarded: true,
+            email: 'partner@gmail.com',
+            name: 'Temporary Partner',
+            password: tempHashedPassword,
+            verifiedAt: new Date(),
+            city: "Taguig, Metro Manila, Philippines",
+            latitude: 14.5176,
+            longitude: 121.0509,
+            country: "Philippines",
+            role: {
+                connect: { id: partnerRole.id },
             },
-        });
+        },
+    });
 
-        console.log(`Temp PARTNER created: ${tempPartner.email} - ${tempPassword}`);
-    }
+    console.log(`Temp PARTNER created: ${tempPartner.email} - ${tempPassword}`);
+    // }
 
 
     console.log('Database seeded ✅');
