@@ -50,6 +50,7 @@ export type UserMinAggregateOutputType = {
   country: string | null
   latitude: number | null
   longitude: number | null
+  isOnboarded: boolean | null
   verifiedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -69,6 +70,7 @@ export type UserMaxAggregateOutputType = {
   country: string | null
   latitude: number | null
   longitude: number | null
+  isOnboarded: boolean | null
   verifiedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -88,6 +90,7 @@ export type UserCountAggregateOutputType = {
   country: number
   latitude: number
   longitude: number
+  isOnboarded: number
   verifiedAt: number
   createdAt: number
   updatedAt: number
@@ -119,6 +122,7 @@ export type UserMinAggregateInputType = {
   country?: true
   latitude?: true
   longitude?: true
+  isOnboarded?: true
   verifiedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -138,6 +142,7 @@ export type UserMaxAggregateInputType = {
   country?: true
   latitude?: true
   longitude?: true
+  isOnboarded?: true
   verifiedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -157,6 +162,7 @@ export type UserCountAggregateInputType = {
   country?: true
   latitude?: true
   longitude?: true
+  isOnboarded?: true
   verifiedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -263,6 +269,7 @@ export type UserGroupByOutputType = {
   country: string | null
   latitude: number
   longitude: number
+  isOnboarded: boolean | null
   verifiedAt: Date | null
   createdAt: Date
   updatedAt: Date
@@ -305,6 +312,7 @@ export type UserWhereInput = {
   country?: Prisma.StringNullableFilter<"User"> | string | null
   latitude?: Prisma.FloatFilter<"User"> | number
   longitude?: Prisma.FloatFilter<"User"> | number
+  isOnboarded?: Prisma.BoolNullableFilter<"User"> | boolean | null
   verifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -325,6 +333,7 @@ export type UserOrderByWithRelationInput = {
   country?: Prisma.SortOrderInput | Prisma.SortOrder
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  isOnboarded?: Prisma.SortOrderInput | Prisma.SortOrder
   verifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -348,6 +357,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   country?: Prisma.StringNullableFilter<"User"> | string | null
   latitude?: Prisma.FloatFilter<"User"> | number
   longitude?: Prisma.FloatFilter<"User"> | number
+  isOnboarded?: Prisma.BoolNullableFilter<"User"> | boolean | null
   verifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -368,6 +378,7 @@ export type UserOrderByWithAggregationInput = {
   country?: Prisma.SortOrderInput | Prisma.SortOrder
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  isOnboarded?: Prisma.SortOrderInput | Prisma.SortOrder
   verifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -395,6 +406,7 @@ export type UserScalarWhereWithAggregatesInput = {
   country?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   latitude?: Prisma.FloatWithAggregatesFilter<"User"> | number
   longitude?: Prisma.FloatWithAggregatesFilter<"User"> | number
+  isOnboarded?: Prisma.BoolNullableWithAggregatesFilter<"User"> | boolean | null
   verifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -413,6 +425,7 @@ export type UserCreateInput = {
   country?: string | null
   latitude: number
   longitude: number
+  isOnboarded?: boolean | null
   verifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -433,6 +446,7 @@ export type UserUncheckedCreateInput = {
   country?: string | null
   latitude: number
   longitude: number
+  isOnboarded?: boolean | null
   verifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -451,6 +465,7 @@ export type UserUpdateInput = {
   country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.FloatFieldUpdateOperationsInput | number
   longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  isOnboarded?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -471,6 +486,7 @@ export type UserUncheckedUpdateInput = {
   country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.FloatFieldUpdateOperationsInput | number
   longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  isOnboarded?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -490,6 +506,7 @@ export type UserCreateManyInput = {
   country?: string | null
   latitude: number
   longitude: number
+  isOnboarded?: boolean | null
   verifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -508,6 +525,7 @@ export type UserUpdateManyMutationInput = {
   country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.FloatFieldUpdateOperationsInput | number
   longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  isOnboarded?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -527,6 +545,7 @@ export type UserUncheckedUpdateManyInput = {
   country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.FloatFieldUpdateOperationsInput | number
   longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  isOnboarded?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -546,6 +565,7 @@ export type UserCountOrderByAggregateInput = {
   country?: Prisma.SortOrder
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  isOnboarded?: Prisma.SortOrder
   verifiedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -570,6 +590,7 @@ export type UserMaxOrderByAggregateInput = {
   country?: Prisma.SortOrder
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  isOnboarded?: Prisma.SortOrder
   verifiedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -589,6 +610,7 @@ export type UserMinOrderByAggregateInput = {
   country?: Prisma.SortOrder
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  isOnboarded?: Prisma.SortOrder
   verifiedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -627,6 +649,10 @@ export type FloatFieldUpdateOperationsInput = {
   decrement?: number
   multiply?: number
   divide?: number
+}
+
+export type NullableBoolFieldUpdateOperationsInput = {
+  set?: boolean | null
 }
 
 export type NullableDateTimeFieldUpdateOperationsInput = {
@@ -692,6 +718,7 @@ export type UserCreateWithoutRoleInput = {
   country?: string | null
   latitude: number
   longitude: number
+  isOnboarded?: boolean | null
   verifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -710,6 +737,7 @@ export type UserUncheckedCreateWithoutRoleInput = {
   country?: string | null
   latitude: number
   longitude: number
+  isOnboarded?: boolean | null
   verifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -758,6 +786,7 @@ export type UserScalarWhereInput = {
   country?: Prisma.StringNullableFilter<"User"> | string | null
   latitude?: Prisma.FloatFilter<"User"> | number
   longitude?: Prisma.FloatFilter<"User"> | number
+  isOnboarded?: Prisma.BoolNullableFilter<"User"> | boolean | null
   verifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -776,6 +805,7 @@ export type UserCreateManyRoleInput = {
   country?: string | null
   latitude: number
   longitude: number
+  isOnboarded?: boolean | null
   verifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -794,6 +824,7 @@ export type UserUpdateWithoutRoleInput = {
   country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.FloatFieldUpdateOperationsInput | number
   longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  isOnboarded?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -812,6 +843,7 @@ export type UserUncheckedUpdateWithoutRoleInput = {
   country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.FloatFieldUpdateOperationsInput | number
   longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  isOnboarded?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -830,6 +862,7 @@ export type UserUncheckedUpdateManyWithoutRoleInput = {
   country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.FloatFieldUpdateOperationsInput | number
   longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  isOnboarded?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -851,6 +884,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   country?: boolean
   latitude?: boolean
   longitude?: boolean
+  isOnboarded?: boolean
   verifiedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -871,6 +905,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   country?: boolean
   latitude?: boolean
   longitude?: boolean
+  isOnboarded?: boolean
   verifiedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -891,6 +926,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   country?: boolean
   latitude?: boolean
   longitude?: boolean
+  isOnboarded?: boolean
   verifiedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -911,12 +947,13 @@ export type UserSelectScalar = {
   country?: boolean
   latitude?: boolean
   longitude?: boolean
+  isOnboarded?: boolean
   verifiedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "password" | "profile" | "provider" | "googleId" | "roleId" | "city" | "state" | "country" | "latitude" | "longitude" | "verifiedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "password" | "profile" | "provider" | "googleId" | "roleId" | "city" | "state" | "country" | "latitude" | "longitude" | "isOnboarded" | "verifiedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
 }
@@ -946,6 +983,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     country: string | null
     latitude: number
     longitude: number
+    isOnboarded: boolean | null
     verifiedAt: Date | null
     createdAt: Date
     updatedAt: Date
@@ -1386,6 +1424,7 @@ export interface UserFieldRefs {
   readonly country: Prisma.FieldRef<"User", 'String'>
   readonly latitude: Prisma.FieldRef<"User", 'Float'>
   readonly longitude: Prisma.FieldRef<"User", 'Float'>
+  readonly isOnboarded: Prisma.FieldRef<"User", 'Boolean'>
   readonly verifiedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>

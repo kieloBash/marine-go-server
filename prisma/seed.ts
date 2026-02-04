@@ -19,7 +19,13 @@ async function main() {
         create: { name: 'USER' },
     });
 
-    console.log(`Roles are created: ${adminRole.name}, ${userRole.name}`);
+    const partnerRole = await prisma.role.upsert({
+        where: { name: 'PARTNER' },
+        update: {},
+        create: { name: 'PARTNER' },
+    });
+
+    console.log(`Roles are created: ${adminRole.name}, ${userRole.name}, ${partnerRole.name}`);
 
     // --- Example Admin User ---
 
@@ -44,6 +50,56 @@ async function main() {
     });
 
     console.log(`Admin user created: ${admin.email} - ${password}`)
+
+    if (process.env.NODE_ENV !== 'production') {
+        // --- Temporary Seed Users ---
+
+        const tempPassword = 'User1234!';
+        const tempHashedPassword = await hashPassword(tempPassword);
+
+        // TEMP USER
+        const tempUser = await prisma.user.upsert({
+            where: { email: 'user@gmail.com' },
+            update: {},
+            create: {
+                email: 'user@gmail.com',
+                name: 'Temporary User',
+                password: tempHashedPassword,
+                verifiedAt: new Date(),
+                city: "Quezon City, Metro Manila, Philippines",
+                latitude: 14.6760,
+                longitude: 121.0437,
+                country: "Philippines",
+                role: {
+                    connect: { id: userRole.id },
+                },
+            },
+        });
+
+        console.log(`Temp USER created: ${tempUser.email} - ${tempPassword}`);
+
+        // TEMP PARTNER
+        const tempPartner = await prisma.user.upsert({
+            where: { email: 'partner@gmail.com' },
+            update: {},
+            create: {
+                email: 'partner@gmail.com',
+                name: 'Temporary Partner',
+                password: tempHashedPassword,
+                verifiedAt: new Date(),
+                city: "Taguig, Metro Manila, Philippines",
+                latitude: 14.5176,
+                longitude: 121.0509,
+                country: "Philippines",
+                role: {
+                    connect: { id: partnerRole.id },
+                },
+            },
+        });
+
+        console.log(`Temp PARTNER created: ${tempPartner.email} - ${tempPassword}`);
+    }
+
 
     console.log('Database seeded ✅');
 }

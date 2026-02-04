@@ -87,6 +87,7 @@ export const UserScalarFieldEnum = {
   country: 'country',
   latitude: 'latitude',
   longitude: 'longitude',
+  isOnboarded: 'isOnboarded',
   verifiedAt: 'verifiedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

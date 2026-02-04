@@ -32,6 +32,8 @@ model User {
   latitude  Float
   longitude Float
 
+  isOnboarded Boolean? @default(false)
+
   verifiedAt DateTime?
   createdAt  DateTime  @default(now())
   updatedAt  DateTime  @updatedAt
