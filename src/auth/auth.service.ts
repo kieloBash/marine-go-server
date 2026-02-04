@@ -35,11 +35,11 @@ export class AuthService {
         const passwordValid = await verifyPassword(password, user.password);
         if (!passwordValid) throw new UnauthorizedException('Invalid credentials');
 
-        return { id: user.id, email: user.email, role: user.role };
+        return { id: user.id, email: user.email, role: user.role, isOnboarded: user.isOnboarded ?? false };
     }
 
-    async login(user: { id: string; email: string; role: Role }) {
-        const payload = { sub: user.id, email: user.email, role: user.role };
+    async login(user: { id: string; email: string; role: Role, isOnboarded: boolean }) {
+        const payload = { sub: user.id, email: user.email, role: user.role, isOnboarded: user.isOnboarded };
         return {
             access_token: this.jwtService.sign(payload),
             user,
@@ -89,6 +89,7 @@ export class AuthService {
             sub: user.id,
             email: user.email,
             role,
+            isOnboarded: user.isOnboarded
         });
 
         return {
