@@ -1,0 +1,478 @@
+{
+  "info": {
+    "_postman_id": "d7aed98f-0b53-4b5e-8750-6de64d1b9c28",
+    "name": "Server-API-Template",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "24973379"
+  },
+  "item": [
+    {
+      "name": "health check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{site}}",
+          "host": [
+            "{{site}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "location search",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{site}}/location/search?q=Makati",
+          "host": [
+            "{{site}}"
+          ],
+          "path": [
+            "location",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "Makati"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Parse the JSON response",
+              "var jsonData = pm.response.json();",
+              "",
+              "// Optional: run a basic assertion",
+              "pm.test(\"Login returns access_token\", function () {",
+              "    pm.expect(jsonData.payload.access_token).to.exist;",
+              "});",
+              "",
+              "// Set the access_token as a collection variable",
+              "pm.collectionVariables.set(\"access_token\", jsonData.payload.access_token);",
+              "",
+              "// Optional: log to console for debugging",
+              "console.log(\"Access token saved:\", jsonData.payload.access_token);",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"email\": \"kielo_bash_mercado@dlsu.edu.ph\",\n    \"password\": \"User1234!\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{site}}/auth/login",
+          "host": [
+            "{{site}}"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "register",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"email\": \"kielo_bash_mercado@dlsu.edu.ph\",\n    \"name\":\"Kels\",\n    \"city\":\"Makati City\",\n    \"confirmPassword\":\"User1234!\",\n    \"password\": \"User1234!\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{site}}/auth/register",
+          "host": [
+            "{{site}}"
+          ],
+          "path": [
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "verifyOtp",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"email\": \"kielo_bash_mercado@dlsu.edu.ph\",\n    \"password\": \"605489\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{site}}/auth/verify-otp",
+          "host": [
+            "{{site}}"
+          ],
+          "path": [
+            "auth",
+            "verify-otp"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "resend-verification-otp",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"email\": \"kielo_bash_mercado@dlsu.edu.ph\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{site}}/auth/resend-verification-otp",
+          "host": [
+            "{{site}}"
+          ],
+          "path": [
+            "auth",
+            "resend-verification-otp"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "request password reset",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"email\": \"kielo_bash_mercado@dlsu.edu.ph\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{site}}/auth/request-password-reset",
+          "host": [
+            "{{site}}"
+          ],
+          "path": [
+            "auth",
+            "request-password-reset"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "reset password",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"email\": \"kielo_bash_mercado@dlsu.edu.ph\",\n    \"token\": \"166271\",\n    \"newPassword\": \"1234\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{site}}/auth/reset-password",
+          "host": [
+            "{{site}}"
+          ],
+          "path": [
+            "auth",
+            "reset-password"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get users",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{site}}/users?role=ADMIN&search=",
+          "host": [
+            "{{site}}"
+          ],
+          "path": [
+            "users"
+          ],
+          "query": [
+            {
+              "key": "role",
+              "value": "ADMIN"
+            },
+            {
+              "key": "search",
+              "value": ""
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get public users",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{site}}/users/public",
+          "host": [
+            "{{site}}"
+          ],
+          "path": [
+            "users",
+            "public"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get profile me",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{site}}/users/me",
+          "host": [
+            "{{site}}"
+          ],
+          "path": [
+            "users",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "google login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Parse the JSON response",
+              "var jsonData = pm.response.json();",
+              "",
+              "// Optional: run a basic assertion",
+              "pm.test(\"Login returns access_token\", function () {",
+              "    pm.expect(jsonData.payload.access_token).to.exist;",
+              "});",
+              "",
+              "// Set the access_token as a collection variable",
+              "pm.collectionVariables.set(\"access_token\", jsonData.payload.access_token);",
+              "",
+              "// Optional: log to console for debugging",
+              "console.log(\"Access token saved:\", jsonData.payload.access_token);",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"idToken\": \"eyJhbGciOiJSUzI1NiIsImtpZCI6Ijk1NDRkMGZmMDU5MGYwMjUzMDE2NDNmMzI3NWJmNjg3NzY3NjU4MjIiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2FjY291bnRzLmdvb2dsZS5jb20iLCJhenAiOiI0NjkzOTYyNTY0NC04ZWZhbjYydGtrZWZlZWVpcmZiYWczcWRpdGdva2Y2ay5hcHBzLmdvb2dsZXVzZXJjb250ZW50LmNvbSIsImF1ZCI6IjQ2OTM5NjI1NjQ0LThlZmFuNjJ0a2tlZmVlZWlyZmJhZzNxZGl0Z29rZjZrLmFwcHMuZ29vZ2xldXNlcmNvbnRlbnQuY29tIiwic3ViIjoiMTExMDE3NjE2Mzg0NzQ0MDE1MTA1IiwiZW1haWwiOiJraWVsby5tZXJjYWRvMDRAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImF0X2hhc2giOiJjbDBTbFdFTW84MjFNSUdMRUxjRVh3IiwibmFtZSI6IktlbEJlYXRzIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0xkX1N5cUU4a1RnVDJBcHgtTFJ4ck9WMXJXay1KaFBtQzhwUWtlNmpobzZXWXNLMUk9czk2LWMiLCJnaXZlbl9uYW1lIjoiS2VsQmVhdHMiLCJpYXQiOjE3NjkzMDI3MjMsImV4cCI6MTc2OTMwNjMyM30.HjTAjQxKdj_KjYAXeOVTCwjiwzfwziRVqQCuM0UDpM1IG79bOKNlaAvEIa0phc_vs39dzIs8OXLBGmdQnAmGZGRJBd0jBEGQ3gbFR_zruPUtwthWUBVLaJxmttlt10H0vdvbCC67vlo1Fh7vDIpM1D7Irqr9o-7KcGyNpWWszhhMZQi5TZqwqBnyAypsrfi-ONalClfYO6TLe1lt1iFM113-fMJAnDjDBo5ldKHf4A3iIbLsnHULEZKIrjvyELkEXDoZSt7lBBZX9hQ65yLDJAjI3W4rcIY9SKlutbc235RGVAkY5D6zDoOEj_UP6NaTcB898WXhktsP2dcvC7PsEg\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{site}}/auth/google",
+          "host": [
+            "{{site}}"
+          ],
+          "path": [
+            "auth",
+            "google"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "access_token",
+      "value": ""
+    },
+    {
+      "value": ""
+    }
+  ]
+}

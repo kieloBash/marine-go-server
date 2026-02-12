@@ -6,6 +6,7 @@ import { Roles } from 'src/common/decorators/roles.decorator';
 import { type IJwtPayload } from 'src/common/interfaces';
 import { UsersService } from './users.service';
 import { GetUsersQueryDto } from './dto/get-users-query.dto';
+import { Public } from 'src/common/decorators/public.decorator';
 
 @Controller('users')
 export class UsersController {
@@ -17,6 +18,12 @@ export class UsersController {
     @Roles('ADMIN')
     @Get()
     getUsers(@Query() query: GetUsersQueryDto) {
+        return this.usersService.getUsers(query);
+    }
+
+    @Public()
+    @Get("public")
+    getPublicUsers(@Query() query: GetUsersQueryDto) {
         return this.usersService.getUsers(query);
     }
 
